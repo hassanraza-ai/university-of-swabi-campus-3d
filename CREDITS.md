@@ -1,0 +1,9 @@
+# University of Swabi campus reconstruction
+
+Independent reconstruction of the Anbar main campus by hassanraza-ai. The repository's existing MIT terms cover the original model and scripts. Third-party source data retain their respective terms.
+
+- The public edition contains modified Copernicus Sentinel data 2026. Its two packed ground images come from the 28 October 2026 Sentinel-2 L2A scene. A 30 November 2026 acquisition was also used to compare roof positions. [October scene](https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20261028T055241_R048_T43SBT_20261028T090449) · [November scene](https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20261130T060251_R091_T43SBT_20261130T092406) · [Copernicus data terms](https://dataspace.copernicus.eu/terms-and-conditions)
+- The main layout was traced against Esri World Imagery / Vantor, WorldView-2. Esri records a capture date of 23 November 2022 over the academic precinct. [World Imagery service](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
+- The entrance, academic frontage and hall were reconstructed using exterior photographs published by the University of Swabi. [Academic Block II](https://www.uoswabi.edu.pk/data/banners/462.jpg) · [Multipurpose Hall](https://www.uoswabi.edu.pk/data/banners/463.JPG) · [Main entrance](https://www.uoswabi.edu.pk/data/banners/465.jpg)
+- Distant ridgelines use Mapzen Terrain Tiles in Terrarium format. [Terrain Tiles dataset](https://registry.opendata.aws/terrain-tiles/) · [Elevation sources and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+- The previous campus model used road geometry from OpenStreetMap contributors under the Open Database License. [OpenStreetMap copyright](https://www.openstreetmap.org/copyright)

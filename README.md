@@ -1,55 +1,31 @@
-# University of Swabi · New Campus in Blender
+# University of Swabi 3D campus model for Blender
 
-A **procedural architectural visualization** of the University of Swabi's new campus in Khyber Pakhtunkhwa, Pakistan. The saved scene pairs footprint tracing from satellite imagery with OpenStreetMap road geometry.
+Download an editable Blender model of the University of Swabi main campus in Anbar, Khyber Pakhtunkhwa, Pakistan. Explore the main gate, Academic Block II, the multipurpose hall and the campus road loop at ground level or from the air.
 
-![Rendered aerial view of the University of Swabi new campus](hero_final.png)
+**[Download the Blender scene (.zip)](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/download/v2.0.0/university-of-swabi-campus-blender.zip)** · [View the campus gallery](https://hassanraza-ai.github.io/university-of-swabi-campus-3d/) · [Release and checksum](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/tag/v2.0.0)
 
-**[Open the Blender project](campus_real.blend)** · **[Read the scene generator](build_campus_real.py)** · **[See the rendering workflow](#rebuild-or-render)**
+![Academic Block II with its pointed brick arcades and central entrance, rendered from the Blender scene](docs/images/academic-block-ii.jpg)
 
-## Explore the scene
+## Open the model
 
-Open [`campus_real.blend`](campus_real.blend) in Blender. The project was built with **Blender 4.3**, and the saved model can be viewed without downloading separate textures.
+1. Download and extract the **university-of-swabi-campus-blender.zip** release asset.
+2. Start Blender 4.3 or later. Choose **File → Open** and select **University of Swabi.blend** inside the extracted folder.
+3. The scene opens facing Academic Block II. Press **Numpad 0** to leave the camera and orbit the model. To render a different view, select a camera in the Outliner, press **Ctrl + Numpad 0**, then **F12**.
 
-- **Architecture:** courtyard academic blocks, the examination hall, and the main entrance complex.
-- **Landscape:** a central park, connecting paths, road geometry, and trees.
-- **Presentation:** aerial and ground-level camera work, with scripts for stills and a walkthrough.
+Both ground textures are embedded. The ZIP includes opening instructions, source credits and notes on accuracy. The public edition was tested with Blender 4.3.2.
 
-This is an imagery-based reconstruction for visualization, not an official campus survey or navigation map.
+## Model coverage
 
-## Rebuild or render
+The exterior model contains five cameras and editable collections for the academic buildings, barrel-roofed multipurpose hall, twin-arched gate, landscaping, roads and site furnishings. Scene distances are in metres. The origin is near 34.0628° N, 72.3926° E.
 
-Run the commands from the repository root.
+The principal façades follow university photographs. Building placement uses 2022 aerial imagery, checked against October and November 2026 Sentinel-2 observations. Collection 13 holds approximate additions visible at 10 m resolution. Their heights, uses and finer details remain uncertain. This is an independent architectural reconstruction. [Sources and attribution](CREDITS.md)
 
-```bash
-# Open the saved scene
-blender campus_real.blend
+## Rebuild the public edition
 
-# Rebuild the scene and request final stills with the top view
-blender --background --python-exit-code 1 --python build_campus_real.py -- final top
+From the repository root, run the following command with Blender 4.3.2. It writes **University of Swabi.blend** into the repository root and replaces any file there with that name.
 
-# Render the walkthrough with EEVEE inside Blender
-blender campus_real.blend --python animate_gui.py
-
-# Encode the rendered image sequence into a video
-ffmpeg -framerate 24 -i animation/frame_%04d.jpg -c:v libx264 -pix_fmt yuv420p campus_walk_drone.mp4
+```sh
+blender --background -t 2 --python-exit-code 1 --python model/build.py
 ```
 
-| File | Role |
-| --- | --- |
-| [`campus_real.blend`](campus_real.blend) | Saved model and ready-to-explore Blender scene. |
-| [`build_campus_real.py`](build_campus_real.py) | Procedural scene construction with Blender's Python API. |
-| [`animate_campus.py`](animate_campus.py) | Camera rig and keyframes for the aerial and walking shots. |
-| [`animate_gui.py`](animate_gui.py) | EEVEE animation render into `animation/`. |
-| [`render_finals.py`](render_finals.py) | Re-renders the hero and wide stills from the saved scene. |
-
-## How it was made
-
-The generator works in a local metric frame: `x` is east and `y` is north. Building footprints and site features were traced against georeferenced imagery. OpenStreetMap provides road geometry, and Blender's data API and bmesh generate the scene.
-
-## Credits and license
-
-- Imagery used for tracing: Esri World Imagery.
-- Vector data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
-- Tools: [Blender](https://www.blender.org/).
-
-Model and scripts: MIT (adjust to your needs). OSM-derived geometry remains under ODbL.
+The generator uses the prepared ground images and elevation grid in `reference/`. The earlier scene and its animation workflow are documented in the [legacy project guide](LEGACY.md).
