@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>University of Swabi 3D Campus Model | Blender Download</title>
-<meta name="description" content="Download the editable University of Swabi 3D campus model for Blender. Explore Academic Block II, the multipurpose hall and the main gate in Anbar, Pakistan.">
+<meta name="description" content="Walk the University of Swabi campus in an interactive 3D viewer, or download the Blender model of Academic Block II, the hall and the main gate in Anbar.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://hassanraza-ai.github.io/university-of-swabi-campus-3d/">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="University of Swabi · 3D campus model">
-<meta property="og:description" content="Explore the Anbar campus in four rendered views and download the editable Blender scene.">
+<meta property="og:description" content="Walk the Anbar campus in your browser, see four rendered views and download the editable Blender scene.">
 <meta property="og:url" content="https://hassanraza-ai.github.io/university-of-swabi-campus-3d/">
 <meta property="og:image" content="https://hassanraza-ai.github.io/university-of-swabi-campus-3d/images/academic-block-ii.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,6 +21,10 @@
 <meta name="twitter:description" content="Download the Blender scene and explore the main campus in Anbar, Pakistan.">
 <meta name="twitter:image" content="https://hassanraza-ai.github.io/university-of-swabi-campus-3d/images/academic-block-ii.jpg">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="campus.js"></script>
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -41,7 +45,39 @@
 <body>
 <header><a class="brand" href="./">University of Swabi <span>/ 3D campus</span></a><nav aria-label="Project navigation"><a href="#gallery">Gallery</a><a href="#open">Open in Blender</a><a href="https://github.com/hassanraza-ai/university-of-swabi-campus-3d">GitHub ↗</a></nav></header>
 <main id="model">
-<section class="intro"><div><p class="location">Anbar · Khyber Pakhtunkhwa · Pakistan</p><h1>University of Swabi<br>3D campus model</h1></div><div class="download"><p>Explore the main campus in an editable Blender scene, from the brick arcades of Academic Block II to the twin-arched entrance.</p><a class="button" href="https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/download/v2.0.0/university-of-swabi-campus-blender.zip">Download Blender model <span aria-hidden="true">↓</span></a><small>ZIP · 4.7 MB · Tested in Blender 4.3.2</small></div></section>
+<section class="intro"><div><p class="location">Anbar · Khyber Pakhtunkhwa · Pakistan</p><h1>University of Swabi<br>3D campus model</h1></div><div class="download"><p>Walk the main campus in your browser, from the brick arcades of Academic Block II to the twin-arched entrance.</p><div class="actions"><button class="button" type="button" id="explore" aria-controls="campus-viewer" aria-expanded="false">Explore in 3D <span aria-hidden="true">↗</span></button><a class="download-link" href="https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/download/v2.0.0/university-of-swabi-campus-blender.zip">Download Blender model <span aria-hidden="true">↓</span></a></div><small>Blender download · ZIP · 4.7 MB</small></div></section>
+<section id="campus-viewer" class="campus-viewer" aria-labelledby="viewer-title" hidden>
+  <div class="viewer-toolbar">
+    <h2 id="viewer-title">Explore the campus</h2>
+    <div class="viewer-controls" hidden>
+      <label for="campus-place">Go to</label>
+      <select id="campus-place">
+        <option value="aerial">Campus overview</option>
+        <option value="gate">Main gate</option>
+        <option value="academic">Academic Block II</option>
+        <option value="hall">Multipurpose hall</option>
+      </select>
+      <button id="walk-mode" type="button" aria-pressed="false">Walk</button>
+      <button id="viewer-fullscreen" type="button" aria-pressed="false" hidden>Full screen</button>
+    </div>
+  </div>
+  <div class="viewer-stage">
+    <div class="viewer-surface"></div>
+    <div class="viewer-message">
+      <p id="viewer-status" role="status"></p>
+      <progress aria-label="Campus model download progress"></progress>
+      <button id="viewer-retry" type="button" hidden>Retry</button>
+    </div>
+    <div class="viewer-pad" aria-label="Walking controls" hidden>
+      <button type="button" data-move="KeyW" aria-label="Walk forward">↑</button>
+      <button type="button" data-move="KeyA" aria-label="Walk left">←</button>
+      <button type="button" data-move="KeyS" aria-label="Walk backward">↓</button>
+      <button type="button" data-move="KeyD" aria-label="Walk right">→</button>
+    </div>
+  </div>
+  <p id="viewer-help" class="viewer-help"></p>
+</section>
+<noscript><p>The 3D viewer needs JavaScript. The gallery and Blender download are available below.</p></noscript>
 <div id="gallery" class="gallery" aria-label="Rendered campus views">
 <figure class="lead"><a href="images/academic-block-ii.jpg"><img src="images/academic-block-ii.jpg" alt="Ground-level view of the pointed brick arcades and glazed doorway at Academic Block II" width="1200" height="720" fetchpriority="high"></a><figcaption>Academic Block II <span>South frontage</span></figcaption></figure>
 <figure><a href="images/campus-aerial.jpg"><img src="images/campus-aerial.jpg" alt="Aerial reconstruction showing the campus road loop, courtyard buildings and main entrance" width="1200" height="720" loading="lazy"></a><figcaption>Main campus <span>Aerial view</span></figcaption></figure>

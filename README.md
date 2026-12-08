@@ -2,9 +2,13 @@
 
 Download an editable Blender model of the University of Swabi main campus in Anbar, Khyber Pakhtunkhwa, Pakistan. Explore the main gate, Academic Block II, the multipurpose hall and the campus road loop at ground level or from the air.
 
-**[Download the Blender scene (.zip)](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/download/v2.0.0/university-of-swabi-campus-blender.zip)** · [View the campus gallery](https://hassanraza-ai.github.io/university-of-swabi-campus-3d/) · [Release and checksum](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/tag/v2.0.0)
+**[Explore in 3D](https://hassanraza-ai.github.io/university-of-swabi-campus-3d/)** · [Download the Blender scene (.zip)](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/download/v2.0.0/university-of-swabi-campus-blender.zip) · [Release and checksum](https://github.com/hassanraza-ai/university-of-swabi-campus-3d/releases/tag/v2.0.0)
 
 ![Academic Block II with its pointed brick arcades and central entrance, rendered from the Blender scene](docs/images/academic-block-ii.jpg)
+
+## Explore in your browser
+
+Click **Explore in 3D** on the gallery page. Drag to orbit, zoom with the wheel or a pinch, or choose **Walk**. Drag to look around while walking and hold **WASD**, the arrow keys or the on-screen arrows to move. The **Go to** menu jumps to the main gate, Academic Block II or the multipurpose hall.
 
 ## Open the model
 
@@ -29,3 +33,12 @@ blender --background -t 2 --python-exit-code 1 --python model/build.py
 ```
 
 The generator uses the prepared ground images and elevation grid in `reference/`. The earlier scene and its animation workflow are documented in the [legacy project guide](LEGACY.md).
+
+To regenerate the browser model after rebuilding the Blender scene, export and compress it with the following commands.
+
+```sh
+blender --background "University of Swabi.blend" -t 2 --python-exit-code 1 --python model/export_web.py
+npx --yes gltfpack@0.23.0 -i docs/models/campus.raw.glb -o docs/models/campus.glb -cc -vpf -vt 16 -km -mi
+```
+
+The export includes the browser's walking boundaries and uses simplified vegetation for real-time rendering.
